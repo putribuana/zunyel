@@ -1,83 +1,104 @@
 # Zunyel
 
-Game web yang menaruh squishy 3D di tangan asli pemain lewat kamera. Squishy penyet saat tangan menutup, dan melar saat ditarik dengan dua tangan.
+Zunyel adalah project yang aku buat untuk explore bagaimana benda sehari-hari bisa diubah menjadi interactive 3D objects yang bisa dimainkan langsung menggunakan tangan di depan kamera.
 
-## Menjalankan
+Aku mengembangkan browser-based game di mana pemain bisa melihat, menekan, dan menarik squishy 3D menggunakan hand gestures secara real-time. Bahkan, pemain juga bisa membuat squishy sendiri dari foto barang atau gambar pilihan mereka.
 
-Butuh Node.js 22.12 atau lebih baru dan sebuah kamera.
+From real-world objects to squishy little things, all through your camera!
+
+## Getting Started
+
+**Requirements:** Node.js 22.12 atau lebih baru dan kamera.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Browser terbuka sendiri di http://localhost:5173 dan langsung meminta kamera. Pilih **Izinkan**. Pada kunjungan berikutnya kamera menyala tanpa bertanya, selama izinnya disimpan browser.
+Browser akan otomatis terbuka di [http://localhost:5173](http://localhost:5173) dan meminta izin camera access. Pilih **Izinkan** untuk mulai bermain.
 
-Di Windows bisa juga klik dua kali `mulai.cmd`. Cara ini tetap jalan walau PowerShell menolak `npm` dengan pesan "running scripts is disabled on this system".
+Pada kunjungan berikutnya, kamera bisa langsung aktif selama izin akses masih tersimpan di browser.
 
-| Perintah | Kegunaan |
-| --- | --- |
-| `npm run dev` | Mode pengembangan, halaman ikut berubah saat file disimpan |
-| `npm run build` | Cek tipe lalu buat versi jadi di folder `dist` |
-| `npm run preview` | Buka hasil `npm run build` |
+**Windows users:** Kamu juga bisa menjalankan aplikasi dengan double-click `mulai.cmd`. Cara ini bisa menjadi alternatif jika PowerShell memblokir perintah `npm` karena pengaturan execution policy.
 
-Di luar localhost, browser hanya mengizinkan kamera lewat alamat `https`.
+| **Command**       | **Kegunaan**                                                           |
+| ----------------- | ---------------------------------------------------------------------- |
+| `npm run dev`     | Menjalankan development server dengan hot reload.                      |
+| `npm run build`   | Menjalankan type check dan membuat production build di folder `dist/`. |
+| `npm run preview` | Menampilkan hasil production build.                                    |
 
-## Hosting
+Untuk camera access di luar localhost, aplikasi harus diakses melalui HTTPS.
 
-Situsnya ada di Vercel, proyek `zunyel`. Untuk memperbarui, jalankan dari folder ini:
+## How to Play
 
-```bash
-npx vercel@latest --prod
-```
+Aku explore bagaimana gerakan tangan bisa diterjemahkan menjadi interaksi yang terasa lebih natural dengan objek 3D.
 
-Yang diunggah hanya file di daftar `.vercelignore`.
+| **Interaction** | **Cara Bermain**                                                                                                             |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Muncul          | Angkat satu tangan dengan telapak menghadap kamera.                                                                          |
+| Squish          | Tutup jari untuk membuat squishy terlihat penyet.                                                                            |
+| Stretch         | Dekatkan tangan kedua hingga menyentuh squishy, lalu gerakkan kedua tangan menjauh. Buka salah satu tangan untuk melepasnya. |
+| Create Your Own | Pilih menu **Benda jadi Squishy**, lalu foto barang atau pilih gambar dari galeri.                                           |
 
-## Cara bermain
+**A little tip:** Pencahayaan dari depan membantu kamera membaca gerakan tangan dengan lebih akurat.
 
-- **Muncul:** angkat satu tangan dengan telapak menghadap kamera.
-- **Penyet:** tutup jari. Bisa juga tekan squishy dengan mouse, sentuhan, atau tombol spasi.
-- **Melar:** dekatkan tangan kedua sampai menyentuh squishy, lalu jauhkan. Buka salah satu tangan untuk melepas.
-- **Buat sendiri:** tekan Benda jadi Squishy, lalu foto barangnya atau pilih gambar.
+## Create Your Own Squishy
 
-Cahaya dari depan membuat tangan lebih mudah terbaca.
+Salah satu fitur yang aku explore di Zunyel adalah kemampuan mengubah gambar benda menjadi playable squishy object.
 
-## Teknologi
+Pemain bisa mengambil foto langsung menggunakan kamera atau memilih gambar dari galeri. Gambar tersebut kemudian diproses menjadi objek 3D yang bisa ditekan dan ditarik.
 
-| Bagian | Dipakai |
-| --- | --- |
-| Tampilan | React, TypeScript, Vite, CSS Modules |
-| 3D | Three.js |
-| Pelacak tangan dan pemotong barang | MediaPipe `@mediapipe/tasks-vision` 0.10.35 |
+## Tech Stack
 
-Versi MediaPipe sengaja dikunci di 0.10.35. Pada 1.5.0, pemotong barangnya butuh sekitar 7 detik per ketukan di laptop uji, dan paketnya mengirim statistik pemakaian ke Google.
+| **Bagian**                          | **Teknologi**                               |
+| ----------------------------------- | ------------------------------------------- |
+| Aplikasi                            | React, TypeScript, Vite, CSS Modules        |
+| 3D Rendering                        | Three.js                                    |
+| Hand Tracking & Object Segmentation | MediaPipe `@mediapipe/tasks-vision` 0.10.35 |
 
-Video, foto, dan gambar galeri hanya diproses di perangkat pemain. Modelnya ada di `public/model`, jadi game tidak mengunduh apa pun dari situs lain.
+MediaPipe sengaja dikunci di versi 0.10.35. Pada versi 1.5.0, proses object segmentation membutuhkan sekitar 7 detik per ketukan pada laptop pengujian, dan paketnya mengirim usage statistics ke Google.
 
-## Struktur folder
+## Behind the Scenes
 
-```
-public/model/     model pelacak tangan dan pemotong barang
+Ada beberapa technical considerations yang aku explore selama mengembangkan Zunyel:
+
+- **3D Object Rendering:** Menggunakan Three.js untuk menampilkan dan mengatur interaksi objek squishy.
+- **Hand Tracking:** Menggunakan MediaPipe untuk membaca posisi dan gerakan tangan secara real-time.
+- **Object Segmentation:** Memisahkan objek dari background agar gambar bisa digunakan sebagai custom squishy.
+- **Squishy Physics:** Mengatur respons objek ketika ditekan, diregangkan, dan dilepaskan.
+
+Semua video, foto, dan gambar galeri diproses langsung di perangkat pemain. Model yang digunakan sudah tersedia secara lokal di `public/model`, jadi aplikasi tidak perlu mengunduh model dari website eksternal saat dimainkan.
+
+## Project Structure
+
+```text
+public/
+  model/          # Model hand tracking dan object segmentation
+
 src/
-  App.tsx         memilih layar sesuai alamat, kamera, dan tangan
-  sections/       isi tiap layar dan panel
-  components/     bagian yang dipakai berulang, termasuk Panggung (video + squishy)
-  mesin/          kamera, pelacak tangan, bentuk 3D, dan gerak squishy
-  hooks/          penghubung React
-  data/           daftar squishy dan tingkat kelembutan
-  styles/         tokens.css (warna, ukuran) dan global.css
-  assets/         logo dan gambar squishy
+  App.tsx         # Routing layar, kamera, dan hand tracking
+  sections/       # Konten setiap layar dan panel
+  components/     # Reusable components, termasuk Panggung
+  mesin/          # Camera, hand tracking, 3D objects, squishy physics
+  hooks/          # React hooks
+  data/           # Daftar squishy dan tingkat kelembutan
+  styles/         # Design tokens dan global styles
+  assets/         # Logo dan gambar squishy
 ```
 
-| Ingin mengubah | Buka |
-| --- | --- |
-| Warna dan ukuran | `src/styles/tokens.css` |
-| Daftar squishy | `src/data/squishy.ts`, gambar transparan persegi di `src/assets/squishy/` |
-| Rasa empuk, penyet, melar | `src/mesin/badan.ts` |
-| Aturan memegang dan menarik | `src/mesin/panggung.ts` |
+### Where to Make Changes
 
-## Batasan
+| **Ingin Mengubah**            | **File**                                        |
+| ----------------------------- | ----------------------------------------------- |
+| Warna dan ukuran              | `src/styles/tokens.css`                         |
+| Daftar squishy                | `src/data/squishy.ts` dan `src/assets/squishy/` |
+| Rasa empuk, penyet, dan melar | `src/mesin/badan.ts`                            |
+| Aturan memegang dan menarik   | `src/mesin/panggung.ts`                         |
 
-- Squishy berbentuk bantal 3D dari satu gambar, jadi sisi belakangnya memakai gambar yang sama.
-- Kamera tidak bisa mengukur tekanan. Kuatnya penyet ditebak dari seberapa rapat jari menutup.
-- Hanya squishy buatan terakhir yang disimpan, di browser yang sama. Kartunya ada paling depan di Koleksi Squishy.
+## Current Limitations
+
+Beberapa hal yang perlu diperhatikan dari implementasi saat ini:
+
+- Squishy menggunakan satu gambar sebagai tekstur pada objek berbentuk bantal 3D, sehingga bagian belakangnya menggunakan gambar yang sama.
+- Kamera belum bisa mengukur tekanan fisik secara langsung. Tingkat squish diperkirakan berdasarkan seberapa rapat jari menutup.
+- Hanya custom squishy terakhir yang disimpan di browser yang sama. Squishy tersebut akan muncul di posisi paling depan pada menu Koleksi Squishy.
