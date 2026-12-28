@@ -1,0 +1,51 @@
+/* Di belakang semua isi halaman, tetapi di depan latarnya. */
+.bintang {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bintang svg {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  rotate: var(--r);
+  animation: goyang 3.2s ease-in-out infinite;
+}
+
+.bintang path {
+  fill: var(--w);
+  stroke: var(--hitam);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.bintang svg:nth-child(1) { --x: 262px; --y: 14px; --s: 30px; --r: -12deg; --w: var(--kuning); }
+.bintang svg:nth-child(2) { --x: 306px; --y: 48px; --s: 20px; --r: 10deg; --w: var(--pink); animation-delay: -0.8s; }
+.bintang svg:nth-child(3) { --x: 46%; --y: 26px; --s: 24px; --r: 8deg; --w: var(--putih); animation-delay: -1.6s; }
+.bintang svg:nth-child(4) { --x: 60%; --y: 50px; --s: 18px; --r: -8deg; --w: var(--lime); animation-delay: -2.2s; }
+.bintang svg:nth-child(5) { --x: 71%; --y: 16px; --s: 28px; --r: 14deg; --w: var(--ungu); animation-delay: -0.4s; }
+
+@keyframes goyang {
+  50% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .bintang svg:nth-child(1) { --x: 200px; --y: 12px; --s: 20px; }
+  .bintang svg:nth-child(2) { --x: 236px; --y: 36px; --s: 14px; }
+  .bintang svg:nth-child(3) { --x: 268px; --y: 14px; --s: 17px; --r: 12deg; }
+  .bintang svg:nth-child(n + 4) { display: none; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .bintang svg:nth-child(1) { --x: 140px; --y: 8px; --s: 20px; }
+  .bintang svg:nth-child(2) { --x: 170px; --y: 26px; --s: 14px; }
+  .bintang svg:nth-child(3) { --y: 12px; --s: 18px; }
+  .bintang svg:nth-child(4) { --y: 26px; --s: 14px; }
+  .bintang svg:nth-child(5) { --y: 8px; --s: 20px; }
+}

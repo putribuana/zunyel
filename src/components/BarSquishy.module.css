@@ -1,0 +1,63 @@
+.bar {
+  --tebal: 6;
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
+.bar svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.garis {
+  fill: none;
+  stroke: var(--hitam);
+  stroke-width: var(--tebal);
+}
+
+.mata {
+  r: calc(5.5px + (var(--tebal) - 6) * 0.5px);
+  fill: var(--hitam);
+}
+
+.mulut {
+  fill: none;
+  stroke: var(--hitam);
+  stroke-width: calc(var(--tebal) * 0.75);
+  stroke-linecap: round;
+}
+
+.ombak {
+  animation: ombak 2.4s linear infinite;
+}
+
+@keyframes ombak {
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+/* Berayun terhadap titik tengah bar, jadi squishy ikut naik turun. */
+.goyang {
+  transform-origin: 280px 124px;
+  animation: goyang 900ms cubic-bezier(0.37, 0, 0.63, 1) infinite alternate both;
+}
+
+@keyframes goyang {
+  from {
+    transform: rotate(-5deg) scale(1.03, 0.97);
+  }
+  to {
+    transform: rotate(5deg) scale(0.97, 1.03);
+  }
+}
+
+/* Bar yang kecil butuh garis lebih tebal supaya tetap terbaca. */
+@media (max-width: 1024px) and (orientation: portrait), (max-height: 560px) and (orientation: landscape) {
+  .bar {
+    --tebal: 8;
+  }
+}

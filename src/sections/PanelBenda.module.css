@@ -1,0 +1,181 @@
+.tirai {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: rgb(17 17 17 / 0.28);
+}
+
+.panel {
+  position: absolute;
+  left: var(--halaman-samping);
+  bottom: 132px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 700px;
+  max-width: calc(100% - 2 * var(--halaman-samping));
+  padding: 18px 24px 28px;
+  border: var(--garis) solid var(--hitam);
+  border-radius: 42px;
+  background: var(--putih);
+  transform-origin: 270px 100%;
+  animation: mekar 260ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes mekar {
+  from {
+    transform: scale(0.9, 0.8);
+  }
+}
+
+.kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kepala h2 {
+  font-size: 34px;
+  line-height: 1.05;
+}
+
+.pilihan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kartu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 12px;
+  border: 4px solid var(--hitam);
+  border-radius: 32px;
+  font: 700 24px/1.05 var(--huruf-teks);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--hitam);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.kuning {
+  background: var(--kuning);
+}
+
+.pink {
+  background: var(--pink);
+}
+
+@media (hover: hover) {
+  .kartu:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 var(--hitam);
+  }
+}
+
+.kartu:active {
+  transform: translateY(6px) scale(1.02, 0.92);
+  box-shadow: 0 0 0 var(--hitam);
+}
+
+.ikon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--hitam);
+  border-radius: 50%;
+  background: var(--putih);
+}
+
+.rusak {
+  font-size: var(--pil-huruf);
+}
+
+.ekor {
+  position: absolute;
+  left: 240px;
+  bottom: -31px;
+  width: 56px;
+  height: 32px;
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .panel {
+    bottom: 170px;
+    gap: 12px;
+    width: auto;
+    right: var(--halaman-samping);
+    padding: 14px 14px 22px;
+    border-radius: 30px;
+    transform-origin: 50% 100%;
+  }
+
+  .kepala h2 {
+    font-size: 23px;
+  }
+
+  .pilihan {
+    gap: 12px;
+  }
+
+  .kartu {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 6px;
+    border-radius: 24px;
+    font-size: 15px;
+  }
+
+  .ikon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .ekor {
+    left: 50%;
+    bottom: -25px;
+    width: 44px;
+    height: 26px;
+    margin-left: -22px;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .panel {
+    bottom: 80px;
+    gap: 10px;
+    width: 480px;
+    padding: 10px 16px 18px;
+    border-radius: 26px;
+  }
+
+  .kepala h2 {
+    font-size: 22px;
+  }
+
+  .kartu {
+    padding: 8px;
+    font-size: 15px;
+  }
+
+  .ikon {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+  }
+
+  .ekor {
+    left: 120px;
+  }
+}

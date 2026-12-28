@@ -1,0 +1,40 @@
+.bingkai {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--bingkai-padding);
+  border: var(--garis) solid var(--hitam);
+  border-radius: var(--bingkai-radius);
+  background: var(--kuning);
+}
+
+.kamera {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border: var(--garis) solid var(--hitam);
+  border-radius: var(--kamera-radius);
+  background: var(--kamera);
+  overflow: hidden;
+  container-type: size;
+}
+
+.terang {
+  background: var(--cyan-pudar);
+}
+
+.adegan {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, var(--adegan-tutup));
+  aspect-ratio: var(--adegan-rasio);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Tidak membuat kotak sendiri, jadi isinya diposisikan terhadap .kamera. */
+.wadah {
+  display: contents;
+}

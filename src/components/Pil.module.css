@@ -1,0 +1,68 @@
+.pil {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--pil-tinggi);
+  padding: var(--pil-padding);
+  border: 3px solid var(--hitam);
+  border-radius: 999px;
+  font: 700 var(--pil-huruf) / 1.1 var(--huruf-teks);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pil:has(button) {
+  pointer-events: auto;
+}
+
+.putih {
+  background: var(--putih);
+}
+
+.pink {
+  background: var(--pink);
+}
+
+.lime {
+  background: var(--lime);
+}
+
+.kiriAtas {
+  left: var(--pil-samping);
+  top: var(--pil-atas);
+}
+
+/* Nama squishy: kanan atas di desktop, kiri bawah di ponsel. */
+.kananAtas,
+.info {
+  right: var(--pil-samping);
+  top: var(--pil-atas);
+}
+
+.kiriBawah,
+.pesan,
+.petunjuk {
+  left: var(--pil-samping);
+  bottom: var(--pil-atas);
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .info {
+    right: auto;
+    top: auto;
+    left: var(--pil-samping);
+    bottom: var(--pil-atas);
+  }
+
+  /* Pesan naik satu baris supaya tidak menutupi nama squishy. */
+  .pesan {
+    bottom: 58px;
+  }
+
+  .petunjuk {
+    right: var(--pil-samping);
+    justify-content: center;
+  }
+}

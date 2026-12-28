@@ -1,0 +1,33 @@
+.baris {
+  display: grid;
+  flex: none;
+  align-items: start;
+  gap: var(--kontrol-gap);
+  padding-bottom: 6px;
+}
+
+.kolom1 {
+  grid-template-columns: max-content;
+}
+
+.kolom2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kolom3 {
+  grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .kolom1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kolom3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lebar {
+    grid-column: span 2;
+  }
+}

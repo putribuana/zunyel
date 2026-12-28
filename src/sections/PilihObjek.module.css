@@ -1,0 +1,14 @@
+.foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--kamera);
+  cursor: pointer;
+}
+
+.foto:focus-visible {
+  outline-offset: -12px;
+  border-radius: var(--kamera-radius);
+}

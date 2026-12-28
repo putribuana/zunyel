@@ -1,0 +1,98 @@
+.kartu {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 340px;
+  height: 124px;
+  padding-top: 6px;
+  border: 4px solid var(--hitam);
+  border-radius: 40px;
+  background: var(--putih);
+  box-shadow: 0 7px 0 var(--hitam);
+  transform: translateY(-50%);
+}
+
+.baris {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 280px;
+  font: 700 22px/1.1 var(--huruf-teks);
+  white-space: nowrap;
+}
+
+.persen {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  width: 288px;
+}
+
+.titik {
+  display: inline-block;
+  animation: titik 1.6s ease-in-out infinite;
+}
+
+.titik:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.titik:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+@keyframes titik {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-0.14em);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) and (orientation: portrait), (max-height: 560px) and (orientation: landscape) {
+  .kartu {
+    gap: 3px;
+    width: 236px;
+    height: 90px;
+    padding-top: 4px;
+    border-width: 3px;
+    border-radius: 28px;
+    box-shadow: 0 5px 0 var(--hitam);
+  }
+
+  .baris {
+    width: 188px;
+    font-size: 16px;
+  }
+
+  .persen {
+    font-size: 14px;
+  }
+
+  .bar {
+    width: 196px;
+  }
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .kartu {
+    top: auto;
+    right: auto;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,127 @@
+/*
+ * Token desain Zunyel. Semua ukuran yang berbeda antara desktop dan ponsel
+ * diatur di sini, jadi komponen cukup memakai var(--...).
+ *
+ * Media query "ponsel" di bawah harus sama dengan PONSEL di hooks/usePonsel.ts.
+ */
+:root {
+  /* Warna */
+  --cyan: #1ec8ff;
+  --cyan-titik: #0db4ee;
+  --cyan-pudar: #e9f8ff;
+  --kuning: #ffe81a;
+  --lime: #b8f500;
+  --pink: #ffb8dc;
+  --ungu: #9a5cff;
+  --hitam: #111111;
+  --putih: #ffffff;
+  --abu: #9aa7ad;
+  --mati-latar: #d9f2fc;
+  --mati-teks: #4b5d66;
+  --kamera: #f0e0d0;
+
+  /* Huruf */
+  --huruf-judul: 'Cherry Bomb One', 'Arial Rounded MT Bold', sans-serif;
+  /* Tombol dan keterangan. */
+  --huruf-teks: 'Chelsea Market', 'Trebuchet MS', sans-serif;
+
+  /* Halaman */
+  --halaman-padding: 18px 28px 20px;
+  --halaman-samping: 28px;
+  --halaman-gap: 16px;
+  --halaman-min-tinggi: 560px;
+  --header-tinggi: 68px;
+  --logo-lebar: 215px;
+  --logo-margin: -9px;
+
+  /* Bingkai kamera */
+  --garis: 5px;
+  --bingkai-radius: 52px;
+  --bingkai-padding: 13px;
+  --kamera-radius: 37px;
+
+  /* Tombol */
+  --tombol-tinggi: 70px;
+  --tombol-padding: 0 clamp(8px, 1.67vw, 24px);
+  --tombol-huruf: clamp(17px, 1.75vw, 25px);
+  --tombol-huruf-utama: var(--tombol-huruf);
+  --tombol-gap: 12px;
+  --tombol-ikon: 28px;
+  --kontrol-gap: 18px;
+
+  /* Pil keterangan */
+  --pil-tinggi: 46px;
+  --pil-padding: 0 20px;
+  --pil-huruf: 19px;
+  --pil-samping: 24px;
+  --pil-atas: 22px;
+
+  /* Adegan: gambar 16:9 yang selalu menutupi bingkai */
+  --adegan-rasio: 16 / 9;
+  --adegan-tutup: 177.78cqh;
+}
+
+/* Ponsel dan tablet tegak */
+@media (max-width: 1024px) and (orientation: portrait) {
+  :root {
+    --halaman-padding: 14px 14px 12px;
+    --halaman-samping: 14px;
+    --halaman-gap: 12px;
+    --halaman-min-tinggi: 520px;
+    --header-tinggi: 48px;
+    --logo-lebar: 142px;
+    --logo-margin: -6px;
+
+    --garis: 4px;
+    --bingkai-radius: 34px;
+    --bingkai-padding: 8px;
+    --kamera-radius: 24px;
+
+    --tombol-tinggi: 58px;
+    --tombol-padding: 0 6px;
+    --tombol-huruf: clamp(12px, 3.7vw, 16px);
+    --tombol-huruf-utama: 19px;
+    --tombol-gap: 6px;
+    --tombol-ikon: 21px;
+    --kontrol-gap: 12px;
+
+    --pil-tinggi: 36px;
+    --pil-padding: 0 14px;
+    --pil-huruf: clamp(12px, 3.5vw, 15px);
+    --pil-samping: 14px;
+    --pil-atas: 14px;
+
+    --adegan-rasio: 9 / 13;
+    --adegan-tutup: 69.24cqh;
+  }
+}
+
+/* Ponsel mendatar dan jendela yang sangat pendek */
+@media (max-height: 560px) and (orientation: landscape) {
+  :root {
+    --halaman-padding: 8px 14px 6px;
+    --halaman-samping: 14px;
+    --halaman-gap: 8px;
+    --halaman-min-tinggi: 300px;
+    --header-tinggi: 40px;
+    --logo-lebar: 107px;
+    --logo-margin: -2px;
+
+    --garis: 4px;
+    --bingkai-radius: 28px;
+    --bingkai-padding: 6px;
+    --kamera-radius: 20px;
+
+    --tombol-tinggi: 46px;
+    --tombol-huruf: 16px;
+    --tombol-gap: 6px;
+    --tombol-ikon: 20px;
+    --kontrol-gap: 12px;
+
+    --pil-tinggi: 32px;
+    --pil-padding: 0 12px;
+    --pil-huruf: 14px;
+    --pil-samping: 12px;
+    --pil-atas: 10px;
+  }
+}

@@ -1,0 +1,266 @@
+.panel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px 24px 20px;
+  border: var(--garis) solid var(--hitam);
+  border-radius: 40px;
+  background: var(--putih);
+  animation: naik 220ms ease-out;
+}
+
+@keyframes naik {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.kepala h2 {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.tab {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tab button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 3px solid var(--hitam);
+  border-radius: 999px;
+  background: var(--putih);
+  font: 700 20px/1 var(--huruf-teks);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 120ms ease-out,
+    transform 120ms ease-out;
+}
+
+.tab button[aria-pressed='true'] {
+  background: var(--kuning);
+}
+
+.tab button:active {
+  transform: scale(1.04, 0.9);
+}
+
+.daftar {
+  display: flex;
+  gap: 12px;
+  padding: 4px 2px;
+  overflow-x: auto;
+}
+
+.kartu {
+  display: flex;
+  flex: 1 0 104px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 150px;
+  padding: 8px 4px 10px;
+  border: 3px solid var(--hitam);
+  border-radius: 22px;
+  background: var(--cyan-pudar);
+  text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+
+.kartu[aria-current] {
+  background: var(--kuning);
+}
+
+.kartu:focus-visible {
+  outline-offset: -1px;
+}
+
+.kartu img {
+  width: 92px;
+  height: 92px;
+  transition: transform 300ms cubic-bezier(0.2, 1.9, 0.4, 1);
+}
+
+@media (hover: hover) {
+  .tab button:hover:not([aria-pressed='true']) {
+    background: var(--cyan-pudar);
+  }
+
+  .kartu:hover {
+    transform: translateY(-2px);
+  }
+
+  .kartu:hover img {
+    transform: scale(1.08, 0.94);
+  }
+}
+
+.kartu:active {
+  transform: scale(1.02, 0.94);
+}
+
+.nama {
+  font: 700 13px/1.1 var(--huruf-teks);
+  white-space: nowrap;
+}
+
+/* Laptop pendek: panel dirapatkan supaya kamera tetap terlihat. */
+@media (max-height: 760px) and (orientation: landscape) {
+  .panel {
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 32px;
+  }
+
+  .kepala h2 {
+    font-size: 28px;
+  }
+
+  .daftar {
+    gap: 10px;
+  }
+
+  .kartu {
+    flex-basis: 92px;
+    gap: 3px;
+    padding: 4px 4px 8px;
+  }
+
+  .kartu img {
+    width: 68px;
+    height: 68px;
+  }
+
+  .nama {
+    font-size: 11.5px;
+  }
+}
+
+/* Laptop sempit: judul, tab, dan tombol tutup tetap satu baris. */
+@media (max-width: 1200px) and (orientation: landscape) {
+  .kepala h2 {
+    font-size: 28px;
+  }
+
+  .tab {
+    gap: 6px;
+  }
+
+  .tab button {
+    padding: 0 13px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .panel {
+    gap: 12px;
+    height: min(418px, 52dvh);
+    padding: 14px 12px 12px;
+    border-radius: 30px;
+  }
+
+  .kepala h2 {
+    font-size: 27px;
+  }
+
+  /* Tab turun ke baris kedua, tombol tutup tetap di samping judul. */
+  .tab {
+    flex: 1 0 100%;
+    order: 1;
+    justify-content: flex-start;
+    gap: 6px;
+    padding-bottom: 2px;
+    overflow-x: auto;
+  }
+
+  .tab button {
+    padding: 0 11px;
+    font-size: 16px;
+  }
+
+  .daftar {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    align-content: start;
+    gap: 10px;
+    min-height: 0;
+    padding: 3px 2px 6px;
+    overflow: hidden auto;
+  }
+
+  .kartu {
+    max-width: none;
+  }
+
+  .kartu img {
+    width: 74px;
+    height: 74px;
+  }
+
+  .nama {
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .panel {
+    flex: 0 0 56%;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 24px;
+  }
+
+  .kepala h2 {
+    font-size: 22px;
+  }
+
+  .tab {
+    flex: 1 0 100%;
+    order: 1;
+    justify-content: flex-start;
+    gap: 6px;
+    overflow-x: auto;
+  }
+
+  .tab button {
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .daftar {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    align-content: start;
+    gap: 8px;
+    min-height: 0;
+    overflow: hidden auto;
+  }
+
+  .kartu {
+    max-width: none;
+  }
+
+  .kartu img {
+    width: 60px;
+    height: 60px;
+  }
+}

@@ -1,0 +1,40 @@
+.titik {
+  display: flex;
+  gap: 4px;
+}
+
+.titik span {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--hitam);
+  border-radius: 50%;
+  background: var(--abu);
+  transition: background 160ms ease-out;
+}
+
+.titik .nyala {
+  background: var(--lime);
+}
+
+.ulang {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Seluruh pil bisa diklik, bukan hanya tulisannya. */
+.ulang::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+}
+
+@media (hover: hover) {
+  .ulang:hover::after {
+    box-shadow: 0 3px 0 var(--hitam);
+  }
+}

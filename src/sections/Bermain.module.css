@@ -1,0 +1,29 @@
+.lingkaran {
+  position: absolute;
+  left: 56.25%;
+  top: 30%;
+  width: 25%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 6px dashed var(--hitam);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.72);
+  font: 700 clamp(13px, 2.05cqw, 27px) / 1.15 var(--huruf-teks);
+  text-align: center;
+}
+
+.persen {
+  font: 400 1.9em/1.2 var(--huruf-judul);
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .lingkaran {
+    left: 46.67%;
+    top: 50%;
+    width: 40%;
+    border-width: 4px;
+    font-size: clamp(11px, 3.9cqw, 27px);
+  }
+}

@@ -1,0 +1,90 @@
+.isi {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4.4cqw, 60px);
+  padding: 20px clamp(20px, 4.4cqw, 60px);
+}
+
+.teks {
+  display: flex;
+  flex: 0 1 560px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.teks h2 {
+  font-size: clamp(30px, 4.31vw, 62px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.teks p {
+  max-width: 30em;
+  font-size: var(--pil-huruf);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Ukuran squishy dalam persen, jadi susunannya tetap sama saat mengecil. */
+.hiasan {
+  position: relative;
+  flex: none;
+  width: min(560px, 44cqw, 100cqh);
+  aspect-ratio: 560 / 520;
+}
+
+.hiasan img {
+  position: absolute;
+  aspect-ratio: 1;
+  rotate: var(--r);
+  transition: transform 500ms cubic-bezier(0.2, 1.9, 0.4, 1);
+}
+
+@media (hover: hover) {
+  .hiasan img:hover {
+    transform: scale(1.08, 0.9);
+    transition: transform 130ms ease-out;
+  }
+}
+
+.awan { --r: -6deg; left: 1.8%; top: 1.2%; width: 42.9%; }
+.hati { --r: 10deg; right: 2.5%; top: 3.8%; width: 37.5%; }
+.donat { --r: -4deg; left: 20%; top: 25.4%; width: 58.9%; }
+.bebek { --r: -8deg; left: 0; bottom: 1.2%; width: 33.9%; }
+.bintang { --r: 8deg; right: 0; bottom: 2.7%; width: 32.1%; }
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .isi {
+    flex-direction: column-reverse;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .teks {
+    flex: none;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+
+  .teks h2 {
+    font-size: 34px;
+  }
+
+  .hiasan {
+    width: min(100%, 420px, 52cqh);
+    aspect-ratio: 286 / 270;
+  }
+
+  .awan { left: 2.1%; top: 1.5%; width: 45.5%; }
+  .hati { right: 2.8%; top: 3.7%; width: 41.3%; }
+  .donat { left: 25.9%; top: 28.9%; width: 65%; }
+  .bebek,
+  .bintang { display: none; }
+}

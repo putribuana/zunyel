@@ -1,0 +1,99 @@
+.bidik {
+  position: absolute;
+  left: 53.12%;
+  top: 26.67%;
+  width: 29.38%;
+  height: 50%;
+  pointer-events: none;
+}
+
+.bidik span {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  border: 0 solid var(--kuning);
+  filter: drop-shadow(0 0 1px var(--hitam)) drop-shadow(0 0 1px var(--hitam));
+}
+
+.bidik span:nth-child(1) { left: 0; top: 0; border-width: 6px 0 0 6px; border-top-left-radius: 18px; }
+.bidik span:nth-child(2) { right: 0; top: 0; border-width: 6px 6px 0 0; border-top-right-radius: 18px; }
+.bidik span:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 6px 6px; border-bottom-left-radius: 18px; }
+.bidik span:nth-child(4) { right: 0; bottom: 0; border-width: 0 6px 6px 0; border-bottom-right-radius: 18px; }
+
+/* Di tengah atas bidikan: 17,81% lebar adegan di kanan titik tengah kamera. */
+.hitungan {
+  position: absolute;
+  left: calc(50% + 0.1781 * max(100cqw, var(--adegan-tutup)));
+  top: max(8px, calc(50% - 0.3222 * 0.5625 * max(100cqw, var(--adegan-tutup)) - 60px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  border: 5px solid var(--hitam);
+  border-radius: 50%;
+  background: var(--kuning);
+  font: 400 76px/1 var(--huruf-judul);
+}
+
+.hitungan span {
+  animation: denyut 320ms ease-out;
+}
+
+@keyframes denyut {
+  from {
+    transform: scale(1.5);
+  }
+}
+
+.kilat {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: var(--putih);
+  animation: kilat 320ms ease-out;
+}
+
+@keyframes kilat {
+  from {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .bidik {
+    left: 14.44%;
+    top: 25.38%;
+    width: 73.33%;
+    height: 46.15%;
+  }
+
+  .hitungan {
+    left: 50%;
+    top: 20px;
+    width: 92px;
+    height: 92px;
+    margin-left: -46px;
+    border-width: 4px;
+    font-size: 54px;
+  }
+
+  .ambil {
+    grid-column: span 2;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .hitungan {
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+    border-width: 4px;
+    font-size: 34px;
+  }
+}

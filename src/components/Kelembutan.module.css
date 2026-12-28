@@ -1,0 +1,17 @@
+.titik {
+  display: flex;
+  gap: 3px;
+}
+
+.titik span {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--hitam);
+  border-radius: 50%;
+  background: var(--putih);
+}
+
+.titik .isi {
+  background: var(--ungu);
+}

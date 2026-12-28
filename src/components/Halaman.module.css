@@ -1,0 +1,57 @@
+.halaman {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--halaman-gap);
+  height: 100vh;
+  height: 100dvh;
+  min-height: var(--halaman-min-tinggi);
+  padding: var(--halaman-padding);
+  overflow: hidden;
+  background: radial-gradient(var(--cyan-titik) 2.5px, transparent 3px) 0 0 / 22px 22px var(--cyan);
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-tinggi);
+}
+
+.logo {
+  flex: none;
+  width: var(--logo-lebar);
+  margin: var(--logo-margin) 0;
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 742 / 304;
+}
+
+.header .layarPenuh {
+  min-height: min(54px, var(--header-tinggi));
+  padding: 0 24px;
+  font-size: min(22px, var(--tombol-huruf));
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .header .layarPenuh {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .berpanel {
+    flex-direction: row;
+  }
+
+  .berpanel .header {
+    display: none;
+  }
+}

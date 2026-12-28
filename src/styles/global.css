@@ -1,0 +1,52 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cyan);
+  color: var(--hitam);
+  font-family: var(--huruf-teks);
+  font-weight: 700;
+  /* Chelsea Market hanya punya satu ketebalan, jangan ditebalkan oleh browser. */
+  font-synthesis-weight: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-family: var(--huruf-judul);
+  font-weight: 400;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+a,
+button {
+  color: inherit;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 4px solid var(--ungu);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
